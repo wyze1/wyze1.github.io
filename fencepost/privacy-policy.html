@@ -50,7 +50,7 @@
 <li><strong>Google Play</strong> handles payments and subscriptions.</li>
 <li><strong>RevenueCat</strong> keeps track of subscriptions for us. It receives your account identifier and purchase details.</li>
 <li><strong>Sentry</strong> receives crash reports if the app breaks: the error, the app version and the type of phone. We remove emails, phone numbers and account identifiers from them first, and never include your farm records.</li>
-<li><strong>A text-message provider</strong> (such as Twilio) sends your verification code to your phone number.</li>
+<li><strong>Google Firebase</strong> sends your verification code by text message. To do that it receives your phone number and checks that the request comes from the real Fencepost app on a real phone. As soon as your number is confirmed, the app deletes the sign-in record it made at Firebase. Google may keep its own logs of the text under its own privacy policy.</li>
 <li><strong>Weather and map services</strong> (Open-Meteo for forecasts; RainViewer and OpenStreetMap for the radar map) receive the coordinates or map areas needed to show the weather. Like any website, they can see your device's internet address.</li>
 </ul>
 <p>We do not sell your information. We do not share it for advertising. We may disclose information if the law requires it, or to protect the safety or rights of people.</p>
