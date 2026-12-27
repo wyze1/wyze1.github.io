@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add a count to Bale Counter</title>
+<meta name="description" content="Someone sent you a hay bale count from the Bale Counter app.">
+<style>
+  :root { --bg:#fbf8f1; --text:#1c1c1c; --muted:#5a5a5a; --line:#ddd5c4; --accent:#2b6a1f; --card:#fff; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0f09; --text:#fff; --muted:#c6d1be; --line:#5f6d56; --accent:#86d277; --card:#141a11; --on:#0b0f09; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:19px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:12px; padding:16px; margin:18px 0; }
+  .btn { display:block; text-align:center; background:var(--accent); color:var(--on); font-weight:800; font-size:21px; text-decoration:none; border-radius:10px; padding:16px; margin-top:14px; }
+  .muted { color:var(--muted); font-size:17px; }
+  a { color: var(--accent); }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Bale Counter</h1>
+
+<div id="has" hidden>
+  <p>Someone sent you a hay bale count.</p>
+  <div class="card">
+    <p style="margin:0">Have the Bale Counter app on this phone? Press the button. The app will show you the count and ask before it adds anything.</p>
+    <a class="btn" id="open" href="#">Open in Bale Counter</a>
+  </div>
+  <p class="muted">The count is inside the link in your text. It goes from this page straight to the app on your phone. It is not sent to us or saved here.</p>
+</div>
+
+<div id="none" hidden>
+  <p>This page adds a hay bale count to the Bale Counter app. It works when you tap the link in a text that someone sent you from the app.</p>
+</div>
+
+<p class="muted">Bale Counter counts hay bales from the tractor seat with one big button. Questions? Write to <a href="mailto:contact@shadow-services.us">contact@shadow-services.us</a>.</p>
+<p class="muted">Shadow Services LLC</p>
+</main>
+<script>
+  // The count rides after the # sign, which a browser never sends to a website. This only hands it to the app.
+  var packed = location.hash.slice(1);
+  var ok = /^[A-Za-z0-9=&%._~!*'()-]{5,900}$/.test(packed) && packed.indexOf('v=1') === 0;
+  document.getElementById(ok ? 'has' : 'none').hidden = false;
+  if (ok) document.getElementById('open').href = 'balecounter://add?' + packed;
+</script>
+</body>
+</html>
